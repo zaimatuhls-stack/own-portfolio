@@ -1,0 +1,1130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Project Case Study — Za'imatu Haliza</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #1a2340;
+    --navy-mid: #253060;
+    --blue: #3b5bdb;
+    --blue-light: #748ffc;
+    --ice: #dbe4ff;
+    --off-white: #f7f8fc;
+    --white: #ffffff;
+    --gray-100: #f1f3f9;
+    --gray-200: #e2e8f0;
+    --gray-400: #94a3b8;
+    --gray-600: #475569;
+    --gray-800: #1e293b;
+    --green: #0d9488;
+    --amber: #d97706;
+    --red: #dc2626;
+    --font-display: 'DM Serif Display', Georgia, serif;
+    --font-body: 'DM Sans', sans-serif;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--font-body);
+    background: var(--off-white);
+    color: var(--gray-800);
+    line-height: 1.6;
+    font-size: 15px;
+  }
+
+  /* ── NAVBAR ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 2.5rem;
+    height: 64px;
+    background: rgba(26, 35, 64, 0.96);
+    backdrop-filter: blur(12px);
+  }
+  .nav-logo {
+    font-family: var(--font-display);
+    font-size: 1.1rem;
+    color: var(--white);
+    letter-spacing: 0.02em;
+  }
+  .nav-logo span { color: var(--blue-light); }
+  .nav-links { display: flex; gap: 2rem; }
+  .nav-links a {
+    font-size: 0.82rem;
+    color: var(--ice);
+    text-decoration: none;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    font-weight: 500;
+    opacity: 0.75;
+    transition: opacity 0.2s;
+  }
+  .nav-links a:hover { opacity: 1; }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    background: var(--navy);
+    display: flex; align-items: center;
+    padding: 6rem 2.5rem 4rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse 80% 60% at 70% 50%, rgba(59,91,219,0.18) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero-grid {
+    width: 100%; max-width: 1100px; margin: 0 auto;
+    display: grid; grid-template-columns: 1fr 380px; gap: 4rem; align-items: center;
+  }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    background: rgba(59,91,219,0.2); border: 1px solid rgba(116,143,252,0.3);
+    color: var(--blue-light); padding: 0.35rem 0.9rem;
+    border-radius: 2rem; font-size: 0.78rem;
+    font-weight: 500; letter-spacing: 0.05em;
+    text-transform: uppercase; margin-bottom: 1.5rem;
+    opacity: 0; animation: fadeUp 0.6s 0.1s forwards;
+  }
+  .hero-badge::before { content: '◆'; font-size: 0.55rem; }
+  .hero h1 {
+    font-family: var(--font-display);
+    font-size: clamp(2.4rem, 5vw, 3.6rem);
+    color: var(--white);
+    line-height: 1.15;
+    margin-bottom: 1.2rem;
+    opacity: 0; animation: fadeUp 0.7s 0.2s forwards;
+  }
+  .hero h1 em { color: var(--blue-light); font-style: italic; }
+  .hero-desc {
+    color: var(--ice);
+    font-size: 1.0rem;
+    font-weight: 300;
+    max-width: 520px;
+    line-height: 1.75;
+    opacity: 0; animation: fadeUp 0.7s 0.35s forwards;
+  }
+  .hero-meta {
+    margin-top: 2.5rem;
+    display: flex; gap: 2rem; flex-wrap: wrap;
+    opacity: 0; animation: fadeUp 0.7s 0.5s forwards;
+  }
+  .meta-chip {
+    display: flex; flex-direction: column; gap: 0.2rem;
+  }
+  .meta-chip .label {
+    font-size: 0.72rem; color: var(--gray-400);
+    text-transform: uppercase; letter-spacing: 0.08em;
+  }
+  .meta-chip .value {
+    font-size: 0.9rem; color: var(--white); font-weight: 500;
+  }
+
+  /* Hero side card */
+  .hero-card {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 16px; padding: 1.8rem;
+    backdrop-filter: blur(8px);
+    opacity: 0; animation: fadeUp 0.8s 0.55s forwards;
+  }
+  .hero-card-title {
+    font-size: 0.72rem; color: var(--gray-400);
+    text-transform: uppercase; letter-spacing: 0.1em;
+    margin-bottom: 1rem;
+  }
+  .progress-item { margin-bottom: 1rem; }
+  .progress-item:last-child { margin-bottom: 0; }
+  .progress-label {
+    display: flex; justify-content: space-between;
+    font-size: 0.83rem; color: var(--ice); margin-bottom: 0.4rem;
+  }
+  .progress-label .pct { color: var(--blue-light); font-weight: 600; }
+  .progress-bar {
+    height: 5px; background: rgba(255,255,255,0.1); border-radius: 99px; overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%; background: linear-gradient(90deg, var(--blue), var(--blue-light));
+    border-radius: 99px;
+    animation: growBar 1.2s cubic-bezier(0.4,0,0.2,1) 1s both;
+    transform-origin: left;
+  }
+  @keyframes growBar { from { width: 0 !important; } }
+
+  .status-row {
+    margin-top: 1.5rem; padding-top: 1.2rem;
+    border-top: 1px solid rgba(255,255,255,0.08);
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .status-dot {
+    display: flex; align-items: center; gap: 0.5rem;
+    font-size: 0.82rem; color: var(--ice);
+  }
+  .dot {
+    width: 8px; height: 8px; border-radius: 50%;
+    background: #34d399;
+    box-shadow: 0 0 0 3px rgba(52,211,153,0.25);
+    animation: pulse 2s infinite;
+  }
+  @keyframes pulse { 0%,100% { box-shadow: 0 0 0 3px rgba(52,211,153,0.25); } 50% { box-shadow: 0 0 0 6px rgba(52,211,153,0.1); } }
+
+  /* ── SECTION WRAPPER ── */
+  .section { padding: 5rem 2.5rem; }
+  .section-inner { max-width: 1100px; margin: 0 auto; }
+  .section-label {
+    font-size: 0.72rem; color: var(--blue);
+    text-transform: uppercase; letter-spacing: 0.12em;
+    font-weight: 600; margin-bottom: 0.5rem;
+  }
+  .section-title {
+    font-family: var(--font-display);
+    font-size: clamp(1.7rem, 3vw, 2.4rem);
+    color: var(--navy);
+    line-height: 1.25;
+    margin-bottom: 0.75rem;
+  }
+  .section-sub {
+    color: var(--gray-600); font-weight: 300;
+    max-width: 620px; margin-bottom: 3rem;
+    font-size: 0.97rem; line-height: 1.7;
+  }
+  .divider {
+    width: 40px; height: 3px;
+    background: var(--blue);
+    border-radius: 2px; margin-bottom: 2rem;
+  }
+
+  /* ── OVERVIEW CARDS ── */
+  .card-grid-3 {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem;
+  }
+  .card-grid-2 {
+    display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.25rem;
+  }
+  .card {
+    background: var(--white);
+    border: 1px solid var(--gray-200);
+    border-radius: 14px; padding: 1.6rem;
+    transition: box-shadow 0.25s, transform 0.25s;
+  }
+  .card:hover { box-shadow: 0 8px 32px rgba(26,35,64,0.1); transform: translateY(-2px); }
+  .card-icon {
+    width: 40px; height: 40px; border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.15rem; margin-bottom: 1rem;
+  }
+  .card-icon.blue { background: var(--ice); }
+  .card-icon.green { background: #ccfbf1; }
+  .card-icon.amber { background: #fef3c7; }
+  .card-icon.red { background: #fee2e2; }
+  .card h3 { font-size: 0.85rem; font-weight: 600; color: var(--navy); margin-bottom: 0.4rem; }
+  .card p { font-size: 0.88rem; color: var(--gray-600); line-height: 1.6; }
+
+  /* ── PROJECT BRIEF ── */
+  .brief-grid {
+    display: grid; grid-template-columns: 1fr 320px; gap: 2rem;
+  }
+  .brief-body {
+    background: var(--white); border: 1px solid var(--gray-200);
+    border-radius: 14px; padding: 2rem;
+  }
+  .brief-body h3 {
+    font-family: var(--font-display); font-size: 1.25rem;
+    color: var(--navy); margin-bottom: 1rem;
+  }
+  .brief-body p { color: var(--gray-600); line-height: 1.8; margin-bottom: 1rem; font-size: 0.9rem; }
+  .brief-body p:last-child { margin-bottom: 0; }
+  .objective-list { list-style: none; margin-top: 0.5rem; }
+  .objective-list li {
+    display: flex; align-items: flex-start; gap: 0.7rem;
+    padding: 0.5rem 0; border-bottom: 1px solid var(--gray-100);
+    font-size: 0.9rem; color: var(--gray-600);
+  }
+  .objective-list li:last-child { border-bottom: none; }
+  .objective-list li::before { content: '→'; color: var(--blue); font-weight: 600; flex-shrink: 0; margin-top: 0.05rem; }
+
+  .brief-side { display: flex; flex-direction: column; gap: 1rem; }
+  .info-card {
+    background: var(--white); border: 1px solid var(--gray-200);
+    border-radius: 14px; padding: 1.4rem;
+  }
+  .info-card h4 {
+    font-size: 0.72rem; color: var(--gray-400);
+    text-transform: uppercase; letter-spacing: 0.1em;
+    margin-bottom: 1rem; font-weight: 600;
+  }
+  .info-row {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 0.45rem 0; border-bottom: 1px solid var(--gray-100);
+    font-size: 0.87rem;
+  }
+  .info-row:last-child { border-bottom: none; }
+  .info-row .key { color: var(--gray-400); font-weight: 400; }
+  .info-row .val { color: var(--gray-800); font-weight: 500; text-align: right; }
+  .badge {
+    display: inline-block; padding: 0.22rem 0.7rem;
+    border-radius: 99px; font-size: 0.75rem; font-weight: 500;
+  }
+  .badge-blue { background: var(--ice); color: var(--blue); }
+  .badge-green { background: #ccfbf1; color: var(--green); }
+  .badge-amber { background: #fef3c7; color: var(--amber); }
+  .badge-red { background: #fee2e2; color: var(--red); }
+
+  /* ── TIMELINE ── */
+  .timeline-section { background: var(--white); }
+  .timeline { position: relative; padding-left: 1.8rem; }
+  .timeline::before {
+    content: ''; position: absolute; left: 7px; top: 8px; bottom: 0;
+    width: 2px; background: var(--gray-200);
+  }
+  .timeline-item { position: relative; margin-bottom: 2.5rem; }
+  .timeline-item:last-child { margin-bottom: 0; }
+  .timeline-dot {
+    position: absolute; left: -1.8rem; top: 5px;
+    width: 16px; height: 16px; border-radius: 50%;
+    background: var(--blue); border: 3px solid var(--white);
+    box-shadow: 0 0 0 2px var(--blue);
+  }
+  .timeline-dot.done { background: var(--green); box-shadow: 0 0 0 2px var(--green); }
+  .timeline-dot.current { background: var(--amber); box-shadow: 0 0 0 2px var(--amber); animation: pulse-amber 2s infinite; }
+  @keyframes pulse-amber { 0%,100% { box-shadow: 0 0 0 2px var(--amber); } 50% { box-shadow: 0 0 0 5px rgba(217,119,6,0.2); } }
+  .timeline-header { display: flex; align-items: center; gap: 1rem; margin-bottom: 0.5rem; flex-wrap: wrap; }
+  .timeline-week {
+    font-size: 0.72rem; color: var(--gray-400);
+    text-transform: uppercase; letter-spacing: 0.08em; font-weight: 600;
+  }
+  .timeline-title { font-size: 0.97rem; font-weight: 600; color: var(--navy); }
+  .timeline-body { font-size: 0.88rem; color: var(--gray-600); line-height: 1.65; }
+  .timeline-tasks {
+    margin-top: 0.7rem; display: flex; flex-wrap: wrap; gap: 0.5rem;
+  }
+  .task-chip {
+    background: var(--gray-100); border-radius: 6px;
+    padding: 0.25rem 0.65rem; font-size: 0.78rem; color: var(--gray-600);
+  }
+
+  /* ── STAKEHOLDER MAP ── */
+  .stakeholder-grid {
+    display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.25rem;
+  }
+  .stakeholder-card {
+    background: var(--white); border: 1px solid var(--gray-200);
+    border-radius: 14px; padding: 1.5rem;
+    display: flex; gap: 1.1rem; align-items: flex-start;
+    transition: box-shadow 0.25s;
+  }
+  .stakeholder-card:hover { box-shadow: 0 4px 20px rgba(26,35,64,0.08); }
+  .avatar {
+    width: 44px; height: 44px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 600; font-size: 0.95rem; flex-shrink: 0;
+    color: var(--white);
+  }
+  .avatar.a1 { background: #3b5bdb; }
+  .avatar.a2 { background: #0d9488; }
+  .avatar.a3 { background: #d97706; }
+  .avatar.a4 { background: #7c3aed; }
+  .avatar.a5 { background: #dc2626; }
+  .avatar.a6 { background: #0891b2; }
+  .sh-info { flex: 1; }
+  .sh-name { font-size: 0.92rem; font-weight: 600; color: var(--navy); margin-bottom: 0.15rem; }
+  .sh-role { font-size: 0.78rem; color: var(--gray-400); margin-bottom: 0.5rem; }
+  .sh-desc { font-size: 0.84rem; color: var(--gray-600); line-height: 1.55; }
+  .sh-tags { margin-top: 0.6rem; display: flex; flex-wrap: wrap; gap: 0.4rem; }
+  .sh-tag {
+    font-size: 0.73rem; padding: 0.2rem 0.55rem; border-radius: 4px;
+    background: var(--gray-100); color: var(--gray-600);
+  }
+
+  /* ── TABLE ── */
+  .table-wrapper {
+    background: var(--white); border: 1px solid var(--gray-200);
+    border-radius: 14px; overflow: hidden;
+  }
+  table { width: 100%; border-collapse: collapse; font-size: 0.87rem; }
+  thead { background: var(--navy); }
+  thead th {
+    padding: 0.9rem 1.2rem; text-align: left;
+    color: var(--ice); font-size: 0.75rem;
+    font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em;
+  }
+  tbody tr { border-bottom: 1px solid var(--gray-100); transition: background 0.15s; }
+  tbody tr:last-child { border-bottom: none; }
+  tbody tr:hover { background: var(--gray-100); }
+  tbody td { padding: 0.85rem 1.2rem; color: var(--gray-600); vertical-align: top; }
+  tbody td strong { color: var(--gray-800); }
+
+  /* ── MEETING NOTES ── */
+  .meeting-card {
+    background: var(--white); border: 1px solid var(--gray-200);
+    border-radius: 14px; overflow: hidden; margin-bottom: 1.25rem;
+  }
+  .meeting-card:last-child { margin-bottom: 0; }
+  .meeting-header {
+    background: var(--navy); padding: 1rem 1.4rem;
+    display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.5rem;
+  }
+  .meeting-title { font-size: 0.92rem; font-weight: 600; color: var(--white); }
+  .meeting-date { font-size: 0.78rem; color: var(--ice); opacity: 0.8; }
+  .meeting-body { padding: 1.4rem; }
+  .meeting-section { margin-bottom: 1.2rem; }
+  .meeting-section:last-child { margin-bottom: 0; }
+  .meeting-section h4 {
+    font-size: 0.72rem; color: var(--gray-400);
+    text-transform: uppercase; letter-spacing: 0.1em;
+    font-weight: 600; margin-bottom: 0.6rem;
+  }
+  .meeting-section ul { list-style: none; }
+  .meeting-section ul li {
+    font-size: 0.87rem; color: var(--gray-600);
+    padding: 0.3rem 0; display: flex; gap: 0.6rem; align-items: flex-start;
+  }
+  .meeting-section ul li::before { content: '·'; color: var(--blue); font-size: 1.1rem; line-height: 1.2; flex-shrink: 0; }
+  .action-row {
+    display: flex; gap: 0.5rem; align-items: flex-start;
+    padding: 0.45rem 0; border-bottom: 1px solid var(--gray-100);
+    font-size: 0.87rem;
+  }
+  .action-row:last-child { border-bottom: none; }
+  .action-who { min-width: 120px; font-weight: 500; color: var(--navy); flex-shrink: 0; }
+  .action-what { color: var(--gray-600); flex: 1; }
+  .action-when { font-size: 0.78rem; color: var(--gray-400); white-space: nowrap; }
+
+  /* ── STATUS REPORT ── */
+  .status-section { background: var(--navy); }
+  .status-section .section-title { color: var(--white); }
+  .status-section .section-sub { color: var(--ice); opacity: 0.75; }
+  .status-section .section-label { color: var(--blue-light); }
+  .status-section .divider { background: var(--blue-light); }
+
+  .rag-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-bottom: 2rem; }
+  .rag-card {
+    border-radius: 14px; padding: 1.4rem;
+    display: flex; flex-direction: column; gap: 0.5rem;
+  }
+  .rag-card.green-card { background: rgba(13,148,136,0.15); border: 1px solid rgba(13,148,136,0.3); }
+  .rag-card.amber-card { background: rgba(217,119,6,0.15); border: 1px solid rgba(217,119,6,0.3); }
+  .rag-card.red-card { background: rgba(220,38,38,0.15); border: 1px solid rgba(220,38,38,0.3); }
+  .rag-indicator {
+    width: 12px; height: 12px; border-radius: 50%;
+  }
+  .rag-indicator.g { background: #34d399; }
+  .rag-indicator.a { background: #fbbf24; }
+  .rag-indicator.r { background: #f87171; }
+  .rag-label { font-size: 0.72rem; color: rgba(255,255,255,0.5); text-transform: uppercase; letter-spacing: 0.1em; font-weight: 600; }
+  .rag-title { font-size: 0.95rem; font-weight: 600; color: var(--white); }
+  .rag-note { font-size: 0.83rem; color: rgba(255,255,255,0.6); line-height: 1.5; }
+
+  .summary-card {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 14px; padding: 1.6rem;
+    backdrop-filter: blur(8px);
+  }
+  .summary-card h4 {
+    font-size: 0.72rem; color: rgba(255,255,255,0.4);
+    text-transform: uppercase; letter-spacing: 0.1em;
+    font-weight: 600; margin-bottom: 1rem;
+  }
+  .summary-row {
+    display: flex; justify-content: space-between; align-items: flex-start;
+    padding: 0.55rem 0; border-bottom: 1px solid rgba(255,255,255,0.06);
+    font-size: 0.87rem; gap: 1rem;
+  }
+  .summary-row:last-child { border-bottom: none; }
+  .summary-key { color: rgba(255,255,255,0.5); min-width: 130px; flex-shrink: 0; }
+  .summary-val { color: var(--white); text-align: right; font-weight: 400; }
+
+  /* ── REFLECTIONS ── */
+  .reflection-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.25rem; }
+  .reflection-card {
+    background: var(--white); border: 1px solid var(--gray-200);
+    border-radius: 14px; padding: 1.6rem;
+  }
+  .reflection-card h3 {
+    font-size: 0.85rem; font-weight: 600;
+    text-transform: uppercase; letter-spacing: 0.08em;
+    margin-bottom: 0.9rem; display: flex; align-items: center; gap: 0.5rem;
+  }
+  .reflection-card h3.learned { color: var(--green); }
+  .reflection-card h3.challenges { color: var(--amber); }
+  .reflection-card h3.next { color: var(--blue); }
+  .reflection-card h3.tools { color: #7c3aed; }
+  .reflection-list { list-style: none; }
+  .reflection-list li {
+    font-size: 0.88rem; color: var(--gray-600);
+    padding: 0.4rem 0; border-bottom: 1px solid var(--gray-100);
+    display: flex; gap: 0.65rem; align-items: flex-start; line-height: 1.55;
+  }
+  .reflection-list li:last-child { border-bottom: none; }
+  .reflection-list li::before { flex-shrink: 0; margin-top: 0.05rem; }
+  .learned .before::before { content: '✓'; color: var(--green); font-weight: 700; }
+  .challenges .before::before { content: '!'; color: var(--amber); font-weight: 700; }
+  .next .before::before { content: '→'; color: var(--blue); font-weight: 700; }
+  .tools .before::before { content: '⚙'; color: #7c3aed; font-weight: 700; }
+  .ref-icon { flex-shrink: 0; margin-top: 0.05rem; }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--gray-800); padding: 2rem 2.5rem;
+    display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;
+  }
+  footer .left { font-family: var(--font-display); font-size: 1.05rem; color: var(--white); }
+  footer .left span { color: var(--blue-light); }
+  footer .right { font-size: 0.8rem; color: var(--gray-400); }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(18px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .reveal {
+    opacity: 0; transform: translateY(20px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+  .reveal.visible { opacity: 1; transform: none; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    .hero-grid { grid-template-columns: 1fr; }
+    .hero-card { display: none; }
+    .card-grid-3 { grid-template-columns: 1fr; }
+    .card-grid-2 { grid-template-columns: 1fr; }
+    .brief-grid { grid-template-columns: 1fr; }
+    .stakeholder-grid { grid-template-columns: 1fr; }
+    .rag-grid { grid-template-columns: 1fr; }
+    .reflection-grid { grid-template-columns: 1fr; }
+    nav { padding: 0 1.2rem; }
+    .nav-links { gap: 1.2rem; }
+    .section { padding: 3.5rem 1.2rem; }
+    .hero { padding: 6rem 1.2rem 3rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav>
+  <div class="nav-logo">Za'imatu <span>Haliza</span></div>
+  <div class="nav-links">
+    <a href="#brief">Brief</a>
+    <a href="#timeline">Timeline</a>
+    <a href="#stakeholders">Stakeholders</a>
+    <a href="#risks">Risks</a>
+    <a href="#meetings">Meetings</a>
+    <a href="#status">Status</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-grid">
+    <div>
+      <div class="hero-badge">Project Case Study · 2024</div>
+      <h1>New Employee<br><em>Onboarding</em> Week<br>Program</h1>
+      <p class="hero-desc">
+        A cross-functional coordination project to design and execute a structured onboarding week for 30 new hires across three departments — combining event planning, documentation, and internal process improvement.
+      </p>
+      <div class="hero-meta">
+        <div class="meta-chip"><span class="label">Role</span><span class="value">Project Coordinator</span></div>
+        <div class="meta-chip"><span class="label">Duration</span><span class="value">6 Weeks</span></div>
+        <div class="meta-chip"><span class="label">Team Size</span><span class="value">8 People</span></div>
+        <div class="meta-chip"><span class="label">Status</span><span class="value" style="color:#34d399">Completed</span></div>
+      </div>
+    </div>
+    <div class="hero-card">
+      <div class="hero-card-title">Project Completion</div>
+      <div class="progress-item">
+        <div class="progress-label"><span>Planning & Scoping</span><span class="pct">100%</span></div>
+        <div class="progress-bar"><div class="progress-fill" style="width:100%"></div></div>
+      </div>
+      <div class="progress-item">
+        <div class="progress-label"><span>Stakeholder Alignment</span><span class="pct">100%</span></div>
+        <div class="progress-bar"><div class="progress-fill" style="width:100%"></div></div>
+      </div>
+      <div class="progress-item">
+        <div class="progress-label"><span>Event Execution</span><span class="pct">100%</span></div>
+        <div class="progress-bar"><div class="progress-fill" style="width:100%"></div></div>
+      </div>
+      <div class="progress-item">
+        <div class="progress-label"><span>Documentation & Reporting</span><span class="pct">100%</span></div>
+        <div class="progress-bar"><div class="progress-fill" style="width:100%"></div></div>
+      </div>
+      <div class="status-row">
+        <div class="status-dot"><div class="dot"></div> All milestones met</div>
+        <span class="badge badge-green">On Time</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- OVERVIEW -->
+<section class="section" id="brief">
+  <div class="section-inner">
+    <div class="section-label">01 — Overview</div>
+    <h2 class="section-title">Project at a Glance</h2>
+    <div class="divider"></div>
+    <div class="card-grid-3 reveal">
+      <div class="card">
+        <div class="card-icon blue">📋</div>
+        <h3>Project Type</h3>
+        <p>Internal event + process improvement. Designing a reusable onboarding framework while executing a live onboarding week for new hires.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon green">🎯</div>
+        <h3>Primary Objective</h3>
+        <p>Reduce new hire ramp-up time by 30% through structured orientation sessions, clear documentation, and cross-department coordination.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon amber">⚡</div>
+        <h3>Key Challenge</h3>
+        <p>Aligning three departments (Marketing, Operations, HR) with different schedules, communication styles, and available resources.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECT BRIEF -->
+<section class="section" style="background:var(--white); padding-top: 0;">
+  <div class="section-inner">
+    <div class="section-label">02 — Project Brief</div>
+    <h2 class="section-title">Scope & Objectives</h2>
+    <div class="divider"></div>
+    <div class="brief-grid reveal">
+      <div class="brief-body">
+        <h3>Background</h3>
+        <p>
+          PT Mitra Solusi Kreatif had been onboarding new employees without a standardized process — each department handled introductions differently, leading to inconsistent experiences and slower productivity ramp-up. The HR team identified this as a recurring bottleneck and proposed a cross-functional project to design and run a structured Onboarding Week.
+        </p>
+        <p>
+          As the Project Coordinator, I was responsible for end-to-end coordination: from scoping sessions and stakeholder alignment to scheduling, vendor communication, documentation, and post-event reporting.
+        </p>
+        <h3 style="margin-top:1.5rem">Project Objectives</h3>
+        <ul class="objective-list">
+          <li>Design a 5-day onboarding schedule covering company culture, role expectations, tools training, and team introductions</li>
+          <li>Coordinate speakers, room bookings, and catering across 5 sessions</li>
+          <li>Produce a reusable onboarding playbook (SOP) for future cohorts</li>
+          <li>Maintain a centralized documentation system accessible to all stakeholders</li>
+          <li>Deliver a post-event report with feedback summary and improvement recommendations</li>
+        </ul>
+      </div>
+      <div class="brief-side">
+        <div class="info-card">
+          <h4>Project Details</h4>
+          <div class="info-row"><span class="key">Client/Dept</span><span class="val">HR Department</span></div>
+          <div class="info-row"><span class="key">Start Date</span><span class="val">2 Sept 2024</span></div>
+          <div class="info-row"><span class="key">End Date</span><span class="val">11 Oct 2024</span></div>
+          <div class="info-row"><span class="key">Budget</span><span class="val">Rp 12.500.000</span></div>
+          <div class="info-row"><span class="key">Participants</span><span class="val">30 new hires</span></div>
+          <div class="info-row"><span class="key">Methodology</span><span class="val"><span class="badge badge-blue">Waterfall</span></span></div>
+          <div class="info-row"><span class="key">Final Status</span><span class="val"><span class="badge badge-green">Completed</span></span></div>
+        </div>
+        <div class="info-card">
+          <h4>Deliverables</h4>
+          <div class="info-row"><span class="key">Project Charter</span><span class="val badge badge-green">✓ Done</span></div>
+          <div class="info-row"><span class="key">Timeline & RACI</span><span class="val badge badge-green">✓ Done</span></div>
+          <div class="info-row"><span class="key">Risk Register</span><span class="val badge badge-green">✓ Done</span></div>
+          <div class="info-row"><span class="key">Meeting Notes (×3)</span><span class="val badge badge-green">✓ Done</span></div>
+          <div class="info-row"><span class="key">Onboarding Playbook</span><span class="val badge badge-green">✓ Done</span></div>
+          <div class="info-row"><span class="key">Closing Report</span><span class="val badge badge-green">✓ Done</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TIMELINE -->
+<section class="section timeline-section" id="timeline">
+  <div class="section-inner">
+    <div class="section-label">03 — Timeline</div>
+    <h2 class="section-title">Project Milestones</h2>
+    <p class="section-sub">Six-week project broken into four phases: Initiation, Planning, Execution, and Closure.</p>
+    <div class="divider"></div>
+    <div class="timeline reveal">
+
+      <div class="timeline-item">
+        <div class="timeline-dot done"></div>
+        <div class="timeline-header">
+          <span class="timeline-week">Week 1 · Sept 2–6</span>
+          <span class="badge badge-green">Completed</span>
+        </div>
+        <div class="timeline-title">Phase 1: Project Initiation</div>
+        <div class="timeline-body">Conducted kick-off meeting with HR Manager and department heads. Defined scope, objectives, budget ceiling, and success metrics. Drafted and circulated project charter for sign-off.</div>
+        <div class="timeline-tasks">
+          <span class="task-chip">Kick-off meeting</span>
+          <span class="task-chip">Scope definition</span>
+          <span class="task-chip">Project charter</span>
+          <span class="task-chip">Stakeholder identification</span>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-dot done"></div>
+        <div class="timeline-header">
+          <span class="timeline-week">Week 2–3 · Sept 9–20</span>
+          <span class="badge badge-green">Completed</span>
+        </div>
+        <div class="timeline-title">Phase 2: Planning & Coordination</div>
+        <div class="timeline-body">Built detailed 5-day event schedule. Coordinated with 6 internal speakers for session slots. Booked venue, confirmed catering vendor, and set up shared Google Drive folder structure for documentation.</div>
+        <div class="timeline-tasks">
+          <span class="task-chip">Event schedule</span>
+          <span class="task-chip">Speaker coordination</span>
+          <span class="task-chip">Vendor liaison</span>
+          <span class="task-chip">RACI matrix</span>
+          <span class="task-chip">Risk register</span>
+          <span class="task-chip">Doc repository</span>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-dot done"></div>
+        <div class="timeline-header">
+          <span class="timeline-week">Week 4 · Sept 23–27</span>
+          <span class="badge badge-green">Completed</span>
+        </div>
+        <div class="timeline-title">Phase 3: Pre-Event Dry Run & Confirmation</div>
+        <div class="timeline-body">Ran a dry-run walkthrough with all speakers. Distributed final schedule to participants. Confirmed logistics — room setup, AV equipment, name tags, and printed materials. Addressed two last-minute speaker changes.</div>
+        <div class="timeline-tasks">
+          <span class="task-chip">Dry-run session</span>
+          <span class="task-chip">Logistics check</span>
+          <span class="task-chip">Participant comms</span>
+          <span class="task-chip">Issue escalation</span>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-dot done"></div>
+        <div class="timeline-header">
+          <span class="timeline-week">Week 5 · Sept 30 – Oct 4</span>
+          <span class="badge badge-green">Completed</span>
+        </div>
+        <div class="timeline-title">Phase 4: Onboarding Week Execution</div>
+        <div class="timeline-body">Managed on-site coordination for all 5 days. Monitored session timing, collected daily attendance, and handled real-time issues (late speaker, technical glitch on Day 3). Sent daily recap emails to stakeholders.</div>
+        <div class="timeline-tasks">
+          <span class="task-chip">On-site management</span>
+          <span class="task-chip">Daily recaps</span>
+          <span class="task-chip">Attendance tracking</span>
+          <span class="task-chip">Real-time issue mgmt</span>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-dot done"></div>
+        <div class="timeline-header">
+          <span class="timeline-week">Week 6 · Oct 7–11</span>
+          <span class="badge badge-green">Completed</span>
+        </div>
+        <div class="timeline-title">Phase 5: Closure & Documentation</div>
+        <div class="timeline-body">Collected and analyzed feedback surveys (28/30 responses). Compiled post-event report with findings and recommendations. Delivered reusable Onboarding Playbook to HR. Conducted project retrospective with core team.</div>
+        <div class="timeline-tasks">
+          <span class="task-chip">Feedback analysis</span>
+          <span class="task-chip">Post-event report</span>
+          <span class="task-chip">Onboarding playbook</span>
+          <span class="task-chip">Retrospective</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- STAKEHOLDERS -->
+<section class="section" id="stakeholders">
+  <div class="section-inner">
+    <div class="section-label">04 — Stakeholder Map</div>
+    <h2 class="section-title">Key Stakeholders & Roles</h2>
+    <p class="section-sub">Eight stakeholders across four groups — each with different levels of influence and communication needs.</p>
+    <div class="divider"></div>
+    <div class="stakeholder-grid reveal">
+      <div class="stakeholder-card">
+        <div class="avatar a1">RA</div>
+        <div class="sh-info">
+          <div class="sh-name">Rina Anggraini</div>
+          <div class="sh-role">HR Manager · Project Sponsor</div>
+          <div class="sh-desc">Primary decision-maker and budget approver. Received weekly written updates and was consulted on all scope changes.</div>
+          <div class="sh-tags"><span class="sh-tag">High Influence</span><span class="sh-tag">High Interest</span><span class="sh-tag">Sponsor</span></div>
+        </div>
+      </div>
+      <div class="stakeholder-card">
+        <div class="avatar a2">DK</div>
+        <div class="sh-info">
+          <div class="sh-name">Dito Kurniawan</div>
+          <div class="sh-role">Operations Manager · Internal Stakeholder</div>
+          <div class="sh-desc">Provided two subject-matter speakers and approved session schedules for the Operations team. Key liaison for logistics.</div>
+          <div class="sh-tags"><span class="sh-tag">High Influence</span><span class="sh-tag">Medium Interest</span><span class="sh-tag">Internal</span></div>
+        </div>
+      </div>
+      <div class="stakeholder-card">
+        <div class="avatar a3">SW</div>
+        <div class="sh-info">
+          <div class="sh-name">Sari Wulandari</div>
+          <div class="sh-role">Marketing Lead · Session Speaker</div>
+          <div class="sh-desc">Led the company culture and branding session on Day 1. Required advance material prep support and presentation review.</div>
+          <div class="sh-tags"><span class="sh-tag">Medium Influence</span><span class="sh-tag">High Interest</span><span class="sh-tag">Speaker</span></div>
+        </div>
+      </div>
+      <div class="stakeholder-card">
+        <div class="avatar a4">BH</div>
+        <div class="sh-info">
+          <div class="sh-name">Bagas Hendra</div>
+          <div class="sh-role">IT Support · Technical Coordinator</div>
+          <div class="sh-desc">Managed AV setup, tools access provisioning, and system walkthroughs for new hires. Critical dependency for Day 2 & 3.</div>
+          <div class="sh-tags"><span class="sh-tag">Low Influence</span><span class="sh-tag">High Interest</span><span class="sh-tag">Technical</span></div>
+        </div>
+      </div>
+      <div class="stakeholder-card">
+        <div class="avatar a5">MF</div>
+        <div class="sh-info">
+          <div class="sh-name">Mira Fitriani</div>
+          <div class="sh-role">Finance Staff · Budget Controller</div>
+          <div class="sh-desc">Processed procurement requests, vendor invoices, and expense reimbursements. Coordinated closely for financial transparency.</div>
+          <div class="sh-tags"><span class="sh-tag">Medium Influence</span><span class="sh-tag">Low Interest</span><span class="sh-tag">Finance</span></div>
+        </div>
+      </div>
+      <div class="stakeholder-card">
+        <div class="avatar a6">TP</div>
+        <div class="sh-info">
+          <div class="sh-name">Tirta Pratama</div>
+          <div class="sh-role">Catering Vendor · External Partner</div>
+          <div class="sh-desc">Managed meal and refreshment logistics for all 5 days. Confirmed quantities, timing, and dietary requirements one week prior.</div>
+          <div class="sh-tags"><span class="sh-tag">Low Influence</span><span class="sh-tag">Low Interest</span><span class="sh-tag">External</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RISK REGISTER -->
+<section class="section" style="background:var(--white)" id="risks">
+  <div class="section-inner">
+    <div class="section-label">05 — Risk Register</div>
+    <h2 class="section-title">Risks & Mitigation</h2>
+    <p class="section-sub">Identified risks were logged and reviewed weekly. Three risks were triggered during execution — all resolved without impacting overall delivery.</p>
+    <div class="divider"></div>
+    <div class="table-wrapper reveal">
+      <table>
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Risk Description</th>
+            <th>Likelihood</th>
+            <th>Impact</th>
+            <th>Mitigation Action</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>R-01</strong></td>
+            <td>Speaker cancels last-minute</td>
+            <td><span class="badge badge-amber">Medium</span></td>
+            <td><span class="badge badge-red">High</span></td>
+            <td>Identified backup speaker for each session. Confirmed availability 2 days before event.</td>
+            <td><span class="badge badge-amber">Triggered</span></td>
+          </tr>
+          <tr>
+            <td><strong>R-02</strong></td>
+            <td>AV/technical equipment failure</td>
+            <td><span class="badge badge-amber">Medium</span></td>
+            <td><span class="badge badge-amber">Medium</span></td>
+            <td>IT to set up and test all equipment morning of each session day. Spare projector on standby.</td>
+            <td><span class="badge badge-amber">Triggered</span></td>
+          </tr>
+          <tr>
+            <td><strong>R-03</strong></td>
+            <td>Budget overrun due to participant increase</td>
+            <td><span class="badge badge-blue">Low</span></td>
+            <td><span class="badge badge-amber">Medium</span></td>
+            <td>Locked participant list 10 days before event. Included 10% budget contingency in initial planning.</td>
+            <td><span class="badge badge-green">Closed</span></td>
+          </tr>
+          <tr>
+            <td><strong>R-04</strong></td>
+            <td>Low participant engagement / poor attendance</td>
+            <td><span class="badge badge-blue">Low</span></td>
+            <td><span class="badge badge-amber">Medium</span></td>
+            <td>Sent reminder comms 3 days and 1 day prior. Made attendance mandatory with manager approval required for absence.</td>
+            <td><span class="badge badge-green">Closed</span></td>
+          </tr>
+          <tr>
+            <td><strong>R-05</strong></td>
+            <td>Key stakeholder unavailable during critical decisions</td>
+            <td><span class="badge badge-amber">Medium</span></td>
+            <td><span class="badge badge-red">High</span></td>
+            <td>Established clear decision escalation path. Documented all decisions in shared tracker. Delegated sign-off authority to Deputy HR.</td>
+            <td><span class="badge badge-green">Closed</span></td>
+          </tr>
+          <tr>
+            <td><strong>R-06</strong></td>
+            <td>Vendor delivers incomplete/late catering order</td>
+            <td><span class="badge badge-blue">Low</span></td>
+            <td><span class="badge badge-amber">Medium</span></td>
+            <td>Confirmed final order 48h in advance. Maintained vendor contact on-site throughout the event week.</td>
+            <td><span class="badge badge-green">Closed</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- MEETING NOTES -->
+<section class="section" id="meetings">
+  <div class="section-inner">
+    <div class="section-label">06 — Meeting Notes</div>
+    <h2 class="section-title">Key Meeting Documentation</h2>
+    <p class="section-sub">Three milestone meetings documented throughout the project. Notes were circulated to all stakeholders within 24 hours.</p>
+    <div class="divider"></div>
+    <div class="reveal">
+
+      <!-- Meeting 1 -->
+      <div class="meeting-card">
+        <div class="meeting-header">
+          <div class="meeting-title">Meeting #1 — Project Kick-Off</div>
+          <div class="meeting-date">Monday, 2 September 2024 · 10:00–11:30 WIB · Conference Room A</div>
+        </div>
+        <div class="meeting-body">
+          <div class="meeting-section">
+            <h4>Attendees</h4>
+            <ul>
+              <li>Rina Anggraini (HR Manager), Dito Kurniawan (Ops Manager), Sari Wulandari (Marketing Lead), Za'imatu Haliza (Project Coordinator)</li>
+            </ul>
+          </div>
+          <div class="meeting-section">
+            <h4>Key Discussion Points</h4>
+            <ul>
+              <li>Agreed on project scope: 5-day onboarding week for 30 new hires from Marketing, Ops, and Tech departments</li>
+              <li>Budget ceiling set at Rp 12.500.000 — includes venue, catering, printed materials, and contingency</li>
+              <li>Confirmed project methodology: Waterfall with weekly status check-ins every Monday</li>
+              <li>Identified need for a reusable playbook as a core deliverable beyond the event itself</li>
+            </ul>
+          </div>
+          <div class="meeting-section">
+            <h4>Action Items</h4>
+            <div class="action-row">
+              <div class="action-who">Za'imatu H.</div>
+              <div class="action-what">Draft project charter and circulate for sign-off</div>
+              <div class="action-when">By Sept 5</div>
+            </div>
+            <div class="action-row">
+              <div class="action-who">Rina A.</div>
+              <div class="action-what">Confirm final list of 30 participants and share with coordinator</div>
+              <div class="action-when">By Sept 6</div>
+            </div>
+            <div class="action-row">
+              <div class="action-who">Dito K.</div>
+              <div class="action-what">Nominate 2 Operations speakers for session slots</div>
+              <div class="action-when">By Sept 9</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Meeting 2 -->
+      <div class="meeting-card">
+        <div class="meeting-header">
+          <div class="meeting-title">Meeting #2 — Planning Review & Speaker Briefing</div>
+          <div class="meeting-date">Monday, 16 September 2024 · 14:00–15:00 WIB · Google Meet</div>
+        </div>
+        <div class="meeting-body">
+          <div class="meeting-section">
+            <h4>Attendees</h4>
+            <ul>
+              <li>Rina Anggraini, Sari Wulandari, Bagas Hendra (IT), Za'imatu Haliza</li>
+            </ul>
+          </div>
+          <div class="meeting-section">
+            <h4>Key Discussion Points</h4>
+            <ul>
+              <li>Reviewed draft 5-day schedule — minor adjustments to Day 3 timing approved</li>
+              <li>IT confirmed AV setup plan; projector + laptop will be tested morning of each event day</li>
+              <li>Sari raised concern about overlap with a marketing campaign deadline — session moved from Day 2 to Day 4</li>
+              <li>Coordinator shared Google Drive folder structure; all stakeholders confirmed access</li>
+            </ul>
+          </div>
+          <div class="meeting-section">
+            <h4>Action Items</h4>
+            <div class="action-row">
+              <div class="action-who">Za'imatu H.</div>
+              <div class="action-what">Update final schedule and redistribute to all attendees</div>
+              <div class="action-when">By Sept 17</div>
+            </div>
+            <div class="action-row">
+              <div class="action-who">Bagas H.</div>
+              <div class="action-what">Complete AV dry-run checklist and submit to coordinator</div>
+              <div class="action-when">By Sept 25</div>
+            </div>
+            <div class="action-row">
+              <div class="action-who">Za'imatu H.</div>
+              <div class="action-what">Contact catering vendor for final headcount confirmation</div>
+              <div class="action-when">By Sept 20</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Meeting 3 -->
+      <div class="meeting-card">
+        <div class="meeting-header">
+          <div class="meeting-title">Meeting #3 — Post-Event Retrospective</div>
+          <div class="meeting-date">Friday, 11 October 2024 · 13:00–14:00 WIB · Conference Room A</div>
+        </div>
+        <div class="meeting-body">
+          <div class="meeting-section">
+            <h4>Attendees</h4>
+            <ul>
+              <li>Rina Anggraini, Dito Kurniawan, Sari Wulandari, Bagas Hendra, Za'imatu Haliza</li>
+            </ul>
+          </div>
+          <div class="meeting-section">
+            <h4>Key Discussion Points</h4>
+            <ul>
+              <li>Post-event survey results: 88% of participants rated the program "Good" or "Excellent"</li>
+              <li>Day 3 technical glitch (projector failure) was resolved in 12 minutes with backup equipment — team commended the quick response</li>
+              <li>Agreed that future cohorts should include a peer-buddy assignment component (added to playbook recommendations)</li>
+              <li>Budget came in at Rp 11.850.000 — Rp 650.000 under budget; returned to department fund</li>
+            </ul>
+          </div>
+          <div class="meeting-section">
+            <h4>Action Items</h4>
+            <div class="action-row">
+              <div class="action-who">Za'imatu H.</div>
+              <div class="action-what">Finalize and submit Onboarding Playbook to HR by end of week</div>
+              <div class="action-when">By Oct 11</div>
+            </div>
+            <div class="action-row">
+              <div class="action-who">Rina A.</div>
+              <div class="action-what">Review and sign off on final project closing report</div>
+              <div class="action-when">By Oct 14</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- STATUS REPORT -->
+<section class="section status-section" id="status">
+  <div class="section-inner">
+    <div class="section-label">07 — Status Report</div>
+    <h2 class="section-title">Final Project Status</h2>
+    <p class="section-sub">Closing status report as of October 11, 2024. All deliverables submitted and accepted by project sponsor.</p>
+    <div class="divider"></div>
+    <div class="rag-grid reveal">
+      <div class="rag-card green-card">
+        <div style="display:flex;align-items:center;gap:0.6rem;"><div class="rag-indicator g"></div><div class="rag-label">Schedule</div></div>
+        <div class="rag-title">On Time ✓</div>
+        <div class="rag-note">All 5 milestones completed on or ahead of planned dates. No extensions requested.</div>
+      </div>
+      <div class="rag-card green-card">
+        <div style="display:flex;align-items:center;gap:0.6rem;"><div class="rag-indicator g"></div><div class="rag-label">Budget</div></div>
+        <div class="rag-title">Under Budget ✓</div>
+        <div class="rag-note">Final spend: Rp 11.850.000 of Rp 12.500.000 budget. Rp 650.000 returned to department.</div>
+      </div>
+      <div class="rag-card green-card">
+        <div style="display:flex;align-items:center;gap:0.6rem;"><div class="rag-indicator g"></div><div class="rag-label">Scope</div></div>
+        <div class="rag-title">Fully Delivered ✓</div>
+        <div class="rag-note">All 6 deliverables completed. One scope addition (playbook recommendations) added with sponsor approval.</div>
+      </div>
+    </div>
+    <div class="card-grid-2 reveal" style="margin-top:1.25rem;">
+      <div class="summary-card">
+        <h4>Key Outcomes</h4>
+        <div class="summary-row"><span class="summary-key">Participants onboarded</span><span class="summary-val">30 / 30</span></div>
+        <div class="summary-row"><span class="summary-key">Survey response rate</span><span class="summary-val">93% (28/30)</span></div>
+        <div class="summary-row"><span class="summary-key">Satisfaction score</span><span class="summary-val">88% Good/Excellent</span></div>
+        <div class="summary-row"><span class="summary-key">Sessions delivered</span><span class="summary-val">5 of 5</span></div>
+        <div class="summary-row"><span class="summary-key">Issues triggered</span><span class="summary-val">2 (both resolved)</span></div>
+        <div class="summary-row"><span class="summary-key">Budget variance</span><span class="summary-val">-5.2% (under)</span></div>
+      </div>
+      <div class="summary-card">
+        <h4>Coordinator's Closing Notes</h4>
+        <div class="summary-row"><span class="summary-key">Biggest success</span><span class="summary-val">Cross-dept alignment achieved through consistent weekly updates</span></div>
+        <div class="summary-row"><span class="summary-key">Biggest challenge</span><span class="summary-val">Speaker schedule conflicts required flexible replanning in Week 4</span></div>
+        <div class="summary-row"><span class="summary-key">Improvement for next</span><span class="summary-val">Build peer-buddy system + earlier vendor confirmation</span></div>
+        <div class="summary-row"><span class="summary-key">Playbook status</span><span class="summary-val">Submitted and approved by HR Oct 11</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- REFLECTIONS -->
+<section class="section" id="reflections">
+  <div class="section-inner">
+    <div class="section-label">08 — Reflection</div>
+    <h2 class="section-title">What I Learned</h2>
+    <p class="section-sub">A personal reflection on skills developed and areas for growth identified through this project.</p>
+    <div class="divider"></div>
+    <div class="reflection-grid reveal">
+      <div class="reflection-card">
+        <h3 class="learned">✓ Key Learnings</h3>
+        <ul class="reflection-list">
+          <li><span class="ref-icon">✓</span>Weekly written updates significantly reduced ad-hoc follow-up requests from stakeholders</li>
+          <li><span class="ref-icon">✓</span>A clear RACI matrix eliminated confusion about who approves vs. who executes each task</li>
+          <li><span class="ref-icon">✓</span>Documenting risks early — even low-probability ones — reduced stress when they actually occurred</li>
+          <li><span class="ref-icon">✓</span>On-site coordination requires more buffer time than planned; always build in 15-min transition gaps</li>
+        </ul>
+      </div>
+      <div class="reflection-card">
+        <h3 class="challenges">! Challenges Faced</h3>
+        <ul class="reflection-list">
+          <li><span class="ref-icon">!</span>Two speakers requested schedule changes in the final week, requiring fast replanning</li>
+          <li><span class="ref-icon">!</span>Getting timely responses from all stakeholders during the planning phase required multiple follow-ups</li>
+          <li><span class="ref-icon">!</span>Balancing documentation quality with fast turnaround was challenging under time pressure</li>
+        </ul>
+      </div>
+      <div class="reflection-card">
+        <h3 class="next">→ What I'd Do Differently</h3>
+        <ul class="reflection-list">
+          <li><span class="ref-icon">→</span>Lock speaker commitments at least 3 weeks in advance with a formal confirmation form</li>
+          <li><span class="ref-icon">→</span>Set up a project Slack channel for real-time updates instead of relying on email threads</li>
+          <li><span class="ref-icon">→</span>Add a participant pre-survey to better tailor session content to actual needs</li>
+        </ul>
+      </div>
+      <div class="reflection-card">
+        <h3 class="tools">⚙ Tools & Methods Used</h3>
+        <ul class="reflection-list">
+          <li><span class="ref-icon">⚙</span>Google Sheets — master schedule, RACI matrix, budget tracker</li>
+          <li><span class="ref-icon">⚙</span>Google Drive — centralized documentation repository</li>
+          <li><span class="ref-icon">⚙</span>Google Docs — meeting notes, project charter, closing report</li>
+          <li><span class="ref-icon">⚙</span>Google Meet — remote stakeholder meetings</li>
+          <li><span class="ref-icon">⚙</span>Waterfall methodology — sequential phases with clear gates</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="left">Za'imatu <span>Haliza</span> — Portfolio</div>
+  <div class="right">Junior Project Coordinator · East Java, Indonesia · zaimatuhls@gmail.com</div>
+</footer>
+
+<script>
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), i * 80);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.08 });
+  reveals.forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
